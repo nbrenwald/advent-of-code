@@ -25,8 +25,16 @@
 - The user made the changes themselves: added a shared `count_occurrences` helper using `Counter`, switched to key-based sorting, checked both sample answers, and reused the input text for both parts.
 - The final script ran successfully with both sample assertions passing. The user considers day 1 finished; respect that decision and leave remaining cosmetic details alone unless asked.
 
+### 2026-12-02 — Day 2 complete
+
+- The user reports earning both stars and requested a Python style review like day 1.
+- Earlier help explained `TypeError: 'int' object is not callable` using an unrelated example; no solution code was inspected or edited for that explanation.
+- Read `2026/day02/run.py` for the requested review. Topics: passing a string directly to `Counter`, iterating dictionary keys when values are unused, descriptive names and avoiding function-name shadowing, naming a repeated function result, augmented assignment, explicit dictionary deletion, and formatting.
+- No solution edits or execution during the review. Let the user implement any changes.
+
 ## Next session
 
-- Ready for day 2. Continue with syntax help only by default; do not inspect the next puzzle or solution proactively.
+- Days 1 and 2 are complete. No day 3 setup or puzzle inspection has been requested.
+- Continue with syntax help only by default; do not inspect the next puzzle or solution proactively.
 - Requested post-completion reviews are welcome. Explain improvements and let the user implement them.
 - Update this history when meaningful progress is made, keeping completed work distinct from help authorized for the next puzzle.
