@@ -34,7 +34,7 @@
 
 ## Next session
 
-- Days 1 and 2 are complete. No day 3 setup or puzzle inspection has been requested.
+- Days 1 and 2 are complete. Day 3 setup is ready in `2026/day03/`: empty `solve`/`solve2` functions, optional sample checks, and script-relative data loading. Empty `sample.txt` and `test.txt` remain ignored by Git. Run `python day03/run.py` from `2026/`. No day 3 puzzle or solution was inspected.
 - Continue with syntax help only by default; do not inspect the next puzzle or solution proactively.
 - Requested post-completion reviews are welcome. Explain improvements and let the user implement them.
 - Update this history when meaningful progress is made, keeping completed work distinct from help authorized for the next puzzle.
