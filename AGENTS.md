@@ -6,6 +6,15 @@
 - Give puzzle-specific help only when the user explicitly asks for it, and stay within the requested level of help. A syntax question does not authorize a hint or solution.
 - Tooling and environment setup are welcome when requested.
 
+## Post-completion review routine
+
+- The user solves each day themselves, then asks for a review after earning both stars. Wait for their request.
+- Start with a read-only Python style and readability review: explain idioms, naming, and small improvements. The user implements solution changes and may request another look.
+- When the user asks to discuss approaches or supplies the puzzle instructions for that purpose, name their algorithm, explain why it fits, and compare alternatives and tradeoffs without rewriting their solution.
+- Explain runtime and space complexity in terms of input size, distinguishing auxiliary space from input storage and recognizing the fixed six-color alphabet where relevant to day 2.
+- Discuss how an experienced programmer might simplify the representation or group repeated work when asked. Distinguish a prescribed greedy rule from a proven globally optimal strategy.
+- Keep reviews conversational and educational. Respect completion; leave cosmetic details alone once the user is satisfied. Completion of one day does not authorize hints or inspection for the next.
+
 ## Environment
 
 - Python work for this year lives in `2026/`, with one folder per day.
@@ -31,10 +40,19 @@
 - Earlier help explained `TypeError: 'int' object is not callable` using an unrelated example; no solution code was inspected or edited for that explanation.
 - Read `2026/day02/run.py` for the requested review. Topics: passing a string directly to `Counter`, iterating dictionary keys when values are unused, descriptive names and avoiding function-name shadowing, naming a repeated function result, augmented assignment, explicit dictionary deletion, and formatting.
 - No solution edits or execution during the review. Let the user implement any changes.
+- After the review, the user shared the puzzle instructions and explicitly requested discussion of alternatives. Discussed simulation, a directed cycle, frequency counting with greedy selection, exhaustive permutation search, modular distances, and processing equal-color groups. Both implementations take O(n) time and O(1) auxiliary space for the fixed alphabet; input storage is O(n). No solution changes were made for this discussion.
+
+### 2026-12-04 — Day 3 complete
+
+- The user reports finishing day 3 and requested the established read-only Python style review.
+- Read `2026/day03/run.py` and gave iterative style reviews without editing the solution. Puzzle instructions were not provided or inspected; algorithmic alternatives were not assessed.
+- Review priorities: separate debug rendering from calculation, extract repeated corner calculations and shared parsing, use `enumerate` and descriptive coordinate names/unpacking, restore known sample assertions, and remove unused code and formatting leftovers.
+- Let the user implement changes and request follow-up reviews. Algorithm discussion remains available when explicitly requested.
+- The user implemented `enumerate`, shared corner calculations, separated debug rendering, `for`/`range`, and `all` membership checks. Both sample checks pass (91 and 196); personal input was not run during review. The user considers the code ready to commit. Leave remaining cosmetic details alone unless asked.
 
 ## Next session
 
-- Days 1 and 2 are complete. Day 3 setup is ready in `2026/day03/`: empty `solve`/`solve2` functions, optional sample checks, and script-relative data loading. Empty `sample.txt` and `test.txt` remain ignored by Git. Run `python day03/run.py` from `2026/`. No day 3 puzzle or solution was inspected.
+- Days 1, 2, and 3 are complete. Day 3's first post-completion style review has been given; the user implements solution changes. No day 4 setup or inspection has been requested.
 - Continue with syntax help only by default; do not inspect the next puzzle or solution proactively.
 - Requested post-completion reviews are welcome. Explain improvements and let the user implement them.
 - Update this history when meaningful progress is made, keeping completed work distinct from help authorized for the next puzzle.
