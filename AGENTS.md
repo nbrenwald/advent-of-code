@@ -50,9 +50,25 @@
 - Let the user implement changes and request follow-up reviews. Algorithm discussion remains available when explicitly requested.
 - The user implemented `enumerate`, shared corner calculations, separated debug rendering, `for`/`range`, and `all` membership checks. Both sample checks pass (91 and 196); personal input was not run during review. The user considers the code ready to commit. Leave remaining cosmetic details alone unless asked.
 
+### 2026-12-05 — Day 4 complete
+
+- The user reports completing day 4. Their first part 2 attempt (`solve2`) did not finish in practical time; they switched to a much faster approach (`solve3`).
+- Requested the usual read-only Python style review. Read `2026/day04/run.py` without editing or executing it. No puzzle description was supplied or inspected; defer algorithm comparison until the user shares it.
+- Review topics: duplicate `split_lines_by_length` definition, implicit `None` return path in `find_minimum_instruction3`, restoring sample checks, descriptive names for alternate approaches, isolating debug prints, repeated appends, direct returns in wrapper functions, and removing redundant boolean state.
+- Let the user implement changes and request follow-up reviews. Do not run the slow abandoned attempt as part of routine review.
+- Follow-up: duplicate helper removed, fallback return added, wrappers simplified, indentation fixed, and both sample checks restored. Sample-only execution passes: `solve` = 31, `solve3` = 16. The user deliberately retained some debug output; respect that choice and do not keep asking them to remove it. No solution edits or personal-input execution during review.
+
+## Improvements to revisit after the event
+
+- The user wants to work through improvements together at the end, with explanations and user-led implementation. Keep these as deferred exercises; do not rewrite completed solutions now or start automatically.
+- **Day 3: construct squares from two adjacent corners.** Iterate unordered tree pairs with `itertools.combinations(trees, 2)`. For a side displacement `(dr, dc)`, use perpendicular displacements `(dc, -dr)` and `(-dc, dr)` to find the other two corners on either side. Test membership in the tree set.
+- Work through duplicate counting: checking every unordered pair in both directions finds each square four times, so divide matches by four, or deduplicate with `tuple(sorted((a, b, c, d)))` in a set. Compare readability, storage, and O(T^2) pair-search time with the original approach, where T is the tree count.
+- The day 3 description and these ideas have already been discussed. Revisit and implement them collaboratively when the user asks at the end of the event.
+
 ## Next session
 
-- Days 1, 2, and 3 are complete. Day 3's first post-completion style review has been given; the user implements solution changes. No day 4 setup or inspection has been requested.
+- Days 1–4 are complete. Day 4's first post-completion style review has been given; the user implements changes. Wait for the puzzle description before comparing `solve2` and `solve3` algorithmically. No day 5 setup or inspection has been requested.
+- Day 3's two-corner alternative is saved above as a deferred improvement exercise for after the event.
 - Continue with syntax help only by default; do not inspect the next puzzle or solution proactively.
 - Requested post-completion reviews are welcome. Explain improvements and let the user implement them.
 - Update this history when meaningful progress is made, keeping completed work distinct from help authorized for the next puzzle.
