@@ -78,6 +78,14 @@
 
 - On request to commit/push and move on, verified the part 1 sample returns 6. Part 2 remains tied to personal reference coordinates and was not executed. Solution committed as written; input text files remain ignored. Day 7 preparation is authorized; syntax help only by default.
 
+### 2026-12-07 — Day 7 complete with part 2 assistance
+
+- User solved part 1 independently. For part 2 they tried forward coordinate resolution and plotting known points, then copied a Gauss–Jordan elimination implementation from the internet after advice about equations/Z3.
+- They supplied the statement and requested help understanding the copied implementation, then explicitly authorized inspecting test data and building a Z3 solution together.
+- Input has 797 instructions, including multiple constraints for 183 location names. Forward dependency evaluation resolves 247 locations but not X. Combining simultaneous constraints supports deductions that forward evaluation misses.
+- User replaced copied solve3 with a Z3 implementation, entering each step themselves with assistant guidance: a dictionary of symbolic Real coordinate pairs, fixed-position/offset/midpoint equations, solver.check(), and model.eval() for X. Z3 5.4.1 is installed in 2026/.venv. Distinguish independently solved part 1 from assisted part 2; no assistant solution edits.
+- User reports the Z3 version worked for part 2 and requested a commit, then day 8 preparation. Part 1 sample independently verified as (10185.0, 13797.0). Part 2 personal input was not executed by the assistant; target uniqueness was not checked. Leave further cleanup unless requested.
+
 ## Improvements to revisit after the event
 
 - The user wants to work through improvements together at the end, with explanations and user-led implementation. Keep these as deferred exercises; do not rewrite completed solutions now or start automatically.
@@ -88,8 +96,9 @@
 
 ## Next session
 
-- Days 1–5 are complete. Day 5's review and algorithm discussion are finished; `solve4` is the current part 2 implementation. Day 5 was committed as `6540dc5` and pushed to `origin/main`.
+- Days 1–7 are complete; day 7 part 2 was completed with assistance. Day 6 was pushed as `1f4c573`.
 - Day 6 is complete according to the user. A brief read-only style review was requested and given; no execution or solution edits. The user has little time for fixes. The puzzle description and approach discussion are complete. No further cleanup or next-day inspection unless requested.
+- Day 7 uses the user-entered Z3 solve3 built with assistant guidance. The user reports it worked; no further cleanup unless requested. Day 8 preparation is authorized; syntax help only by default.
 - Day 3's two-corner alternative and day 4's modulo period checks are saved above as deferred improvement exercises for after the event.
 - Continue with syntax help only by default; do not inspect the next puzzle or solution proactively.
 - Requested post-completion reviews are welcome. Explain improvements and let the user implement them.
