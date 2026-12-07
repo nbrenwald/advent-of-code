@@ -70,6 +70,14 @@
 - The user then supplied the day 5 description. Discussed part 2 as finite-state graph reachability: display values 0–9999 are states, buttons are transitions. `solve2` caches histories, while `solve3` avoids extending histories whose resulting value was already explored. Future behavior depends only on the current display, so equivalent histories can be merged. A further improvement would queue values from initial state 0 and apply one button at a time; current `solve3` still stores and replays histories. No solution changes made for discussion.
 - After that discussion, the user implemented `solve4`, queuing display values and applying individual buttons. Review caught an exclusive upper bound that omitted 9999; the user fixed it and switched the main sample check to `solve4`. Verification passes: part 1 sample 4268, part 2 sample 35332647, and the `[9]` four-digit boundary case 11106. The assistant made no solution edits. The user considers day 5 complete; leave remaining cosmetic details alone unless asked.
 
+### 2026-12-07 — Day 6 complete
+
+- The user reports completing day 6; part 2 was hard. They have little time for cleanup and requested a brief read-only Python review.
+- Read `2026/day06/run.py` without editing or executing it. Keep feedback limited: part 2 sample assertion references an unassigned variable if enabled; unpack queued tuples for readability; group repeated reference-coordinate data for later cleanup.
+- The user then supplied the completed puzzle description for discussion. Explained part 1 as BFS shortest distances from four degree-two corners; part 2 as grid reconstruction using boundary traversal then multi-source BFS. Four choices of origin corner and two adjacent directions cover eight rotations/reflections; equal reference-point translation deltas identify the correct placement. Discussed adjacent-corner distance reconstruction as an alternative. Both approaches take O(V + E) time and O(V) auxiliary space, or O(V) time for a square grid. No execution or solution edits; no cleanup expected today.
+
+- On request to commit/push and move on, verified the part 1 sample returns 6. Part 2 remains tied to personal reference coordinates and was not executed. Solution committed as written; input text files remain ignored. Day 7 preparation is authorized; syntax help only by default.
+
 ## Improvements to revisit after the event
 
 - The user wants to work through improvements together at the end, with explanations and user-led implementation. Keep these as deferred exercises; do not rewrite completed solutions now or start automatically.
@@ -80,7 +88,8 @@
 
 ## Next session
 
-- Days 1–5 are complete. Day 5's review and algorithm discussion are finished; `solve4` is the current part 2 implementation. The user requested day 6 tooling setup only; do not inspect its puzzle or suggest solution logic.
+- Days 1–5 are complete. Day 5's review and algorithm discussion are finished; `solve4` is the current part 2 implementation. Day 5 was committed as `6540dc5` and pushed to `origin/main`.
+- Day 6 is complete according to the user. A brief read-only style review was requested and given; no execution or solution edits. The user has little time for fixes. The puzzle description and approach discussion are complete. No further cleanup or next-day inspection unless requested.
 - Day 3's two-corner alternative and day 4's modulo period checks are saved above as deferred improvement exercises for after the event.
 - Continue with syntax help only by default; do not inspect the next puzzle or solution proactively.
 - Requested post-completion reviews are welcome. Explain improvements and let the user implement them.
