@@ -86,6 +86,12 @@
 - User replaced copied solve3 with a Z3 implementation, entering each step themselves with assistant guidance: a dictionary of symbolic Real coordinate pairs, fixed-position/offset/midpoint equations, solver.check(), and model.eval() for X. Z3 5.4.1 is installed in 2026/.venv. Distinguish independently solved part 1 from assisted part 2; no assistant solution edits.
 - User reports the Z3 version worked for part 2 and requested a commit, then day 8 preparation. Part 1 sample independently verified as (10185.0, 13797.0). Part 2 personal input was not executed by the assistant; target uniqueness was not checked. Leave further cleanup unless requested.
 
+### 2026-12-08 — Day 8 complete independently
+
+- User reports solving both parts independently and supplied the statement for approach discussion. Part 2 involved running `solve2` to track positions, manually identifying the required earlier substring, and putting those indexes into `solve4`.
+- Read `2026/day08/run.py` for discussion; no solution edits, execution, or input inspection. Part 1 directly simulates string extension. Part 2 tracks lengths/copy ranges then materializes an earlier prefix and extracts a reversed slice using hardcoded indexes.
+- Discussed separating position tracking from character construction and automating the manual mapping through reversed copy blocks. Implementation remains user-led; no rewrite requested. `solve3`/`solve4` print rather than return their result and part 2 sample verification is disabled; no independent correctness verification performed.
+
 ## Improvements to revisit after the event
 
 - The user wants to work through improvements together at the end, with explanations and user-led implementation. Keep these as deferred exercises; do not rewrite completed solutions now or start automatically.
@@ -94,11 +100,16 @@
 - The day 3 description and these ideas have already been discussed. Revisit and implement them collaboratively when the user asks at the end of the event.
 - **Day 4: check candidate periods directly with modulo.** The user explicitly wants to try this together after the event. For proposed instruction length `k`, group barcode positions using `index % k`, ignore `?`, and reject conflicting known colors in any group. Compare this with the existing chunk-and-column implementation; reuse the period-checking helper for both parts if desired. Explain the steps and let the user implement them. Do not start this refactor now.
 
+- **Day 7: reproduce the Z3 solution after day 12.** The user plans to return and rebuild it themselves to check understanding. Keep this as a user-led exercise; do not start automatically or supply the full solution upfront.
+- **Day 8: automate manual position mapping.** The user is satisfied with the independently completed solution as written and wants to revisit it later. Work through replacing manually calculated copy indexes with backwards position mapping collaboratively when requested; leave the code and debug output alone now.
+
 ## Next session
 
-- Days 1–7 are complete; day 7 part 2 was completed with assistance. Day 6 was pushed as `1f4c573`.
+- Days 1–8 are complete; day 7 part 2 was completed with assistance, day 8 independently. Day 6 was pushed as `1f4c573`.
 - Day 6 is complete according to the user. A brief read-only style review was requested and given; no execution or solution edits. The user has little time for fixes. The puzzle description and approach discussion are complete. No further cleanup or next-day inspection unless requested.
-- Day 7 uses the user-entered Z3 solve3 built with assistant guidance. The user reports it worked; no further cleanup unless requested. Day 8 preparation is authorized; syntax help only by default.
+- Day 7 uses the user-entered Z3 solve3 built with assistant guidance. Committed as `dccbd7a`; no push requested. The user plans to reproduce it after day 12.
+- Day 8 statement and solution read for post-completion approach discussion. Part 2 uses manual position calculations with `solve2` and hardcoded extraction in `solve4`. The user wants to leave it as written and revisit later. Part 1 sample verified as `dceacbed`; no part 2 or personal-input execution. User requested committing day 8 and preparing day 9; no push requested.
+- Day 9 scaffold is ready in `2026/day09/`: empty solvers, optional sample checks, and ignored sample.txt/test.txt. Run `python day09/run.py` from `2026/`. No day 9 puzzle inspected; syntax help only by default.
 - Day 3's two-corner alternative and day 4's modulo period checks are saved above as deferred improvement exercises for after the event.
 - Continue with syntax help only by default; do not inspect the next puzzle or solution proactively.
 - Requested post-completion reviews are welcome. Explain improvements and let the user implement them.
