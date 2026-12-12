@@ -103,7 +103,24 @@
 - **Day 7: reproduce the Z3 solution after day 12.** The user plans to return and rebuild it themselves to check understanding. Keep this as a user-led exercise; do not start automatically or supply the full solution upfront.
 - **Day 8: automate manual position mapping.** The user is satisfied with the independently completed solution as written and wants to revisit it later. Work through replacing manually calculated copy indexes with backwards position mapping collaboratively when requested; leave the code and debug output alone now.
 
+### 2026-12-11 — Day 9 deferred; day 10 prepared
+
+- User found day 9 too tricky and wants to return to it later. Leave its work untouched; no inspection or assistance requested.
+- Created day 10 scaffold with empty solvers, optional sample checks, and ignored sample.txt/test.txt. No puzzle or input inspected; syntax help only by default.
+
+### 2026-12-12 — Day 10 complete
+
+- User reports earning both stars and requested a read-only review focused on major Python idioms and structure, without small cosmetic feedback.
+- Read `2026/day10/run.py` only; no solution edits, execution, or puzzle/input inspection.
+- Review priorities: immutable tuples as visited-state keys instead of string conversions, data-driven direction loops to consolidate repeated movement handling, shared map parsing, and a set for membership-only visited tracking in `bfs`.
+- Let the user implement any changes and request follow-up review. Algorithm discussion remains deferred until explicitly requested; day 9 remains deferred.
+- Tuple follow-up: user fixed all four membership checks to use `tuple(...)`, matching visited additions. Read-only verification confirms consistent keys; queue entries and shelter comparisons remain lists. No solution edits or execution.
+- Direction-loop follow-up: user consolidated bfs2 movement blocks. Loop/comprehension/queue structure is correct; flagged inclusive row upper bound and checking the current cell instead of destination. Advised destination-row width for the column bound. No solution edits or execution.
+- Follow-up inspection confirms strict row bound and destination wall check fixed. Column width still uses current row, which is correct for a rectangular grid; did not inspect input to verify shape. Refactor otherwise matches prior movement logic. User confirms it runs; no assistant execution or solution edits.
+
 ## Next session
+
+- Day 10 is complete according to the user; a read-only review focused on major Python improvements was given. Await user-led changes or further requests. Day 9 remains deferred.
 
 - Days 1–8 are complete; day 7 part 2 was completed with assistance, day 8 independently. Day 6 was pushed as `1f4c573`.
 - Day 6 is complete according to the user. A brief read-only style review was requested and given; no execution or solution edits. The user has little time for fixes. The puzzle description and approach discussion are complete. No further cleanup or next-day inspection unless requested.
