@@ -103,6 +103,8 @@
 - **Day 7: reproduce the Z3 solution after day 12.** The user plans to return and rebuild it themselves to check understanding. Keep this as a user-led exercise; do not start automatically or supply the full solution upfront.
 - **Day 8: automate manual position mapping.** The user is satisfied with the independently completed solution as written and wants to revisit it later. Work through replacing manually calculated copy indexes with backwards position mapping collaboratively when requested; leave the code and debug output alone now.
 
+- **Day 10: learn A* together.** User explicitly wants to revisit this with the other deferred improvements after the event. Compare joint-state BFS with A*, explain priority queues and admissible heuristics (such as maximum individual remaining shortest distance), and let the user implement the changes step by step. Do not start automatically or supply a full rewrite.
+
 ### 2026-12-11 — Day 9 deferred; day 10 prepared
 
 - User found day 9 too tricky and wants to return to it later. Leave its work untouched; no inspection or assistance requested.
@@ -117,6 +119,17 @@
 - Tuple follow-up: user fixed all four membership checks to use `tuple(...)`, matching visited additions. Read-only verification confirms consistent keys; queue entries and shelter comparisons remain lists. No solution edits or execution.
 - Direction-loop follow-up: user consolidated bfs2 movement blocks. Loop/comprehension/queue structure is correct; flagged inclusive row upper bound and checking the current cell instead of destination. Advised destination-row width for the column bound. No solution edits or execution.
 - Follow-up inspection confirms strict row bound and destination wall check fixed. Column width still uses current row, which is correct for a rectangular grid; did not inspect input to verify shape. Refactor otherwise matches prior movement logic. User confirms it runs; no assistant execution or solution edits.
+
+- User supplied the completed day 10 statement for approach discussion. Explained part 1 as individual BFS shortest paths summed per region (valid with independent robot areas/distinct reachable shelters), and part 2 as BFS on the product graph of joint robot positions, with four broadcast transitions per state. Visited-state merging is valid because future moves depend only on current positions. Discussed DFS, greedy independent routing, and A* tradeoffs; no implementation changes requested.
+- Complexity discussion: for R robots with p_i reachable positions, at most product(p_i) joint states; each transition costs O(R), giving O(R * product(p_i)) time/space upper bounds for current representation. Current goal-list equality assumes robot and shelter ordering correspond; valid for separate areas in corresponding scan order, not a general interchangeable-shelter test. Personal input not inspected or executed. Day 11 text was pasted accidentally; user explicitly asked to ignore it.
+
+- Day 10 performance discussion requested: suggested precomputing each walkable cell's destination for each direction (including blocked self-moves), tuple states throughout to avoid duplicate conversions, and optional integer cell IDs to reduce nested tuple allocation/hashing. These preserve BFS and do not reduce its worst-case joint state count. No profiling, execution, input inspection or solution edits; no measured speedup claimed. User-led implementation.
+
+- Day 10 movement precomputation follow-up: read user implementation; nested position/direction lookup correctly preserves movement and blocked self-moves for rectangular grids. BFS uses lookup instead of repeating checks. Suggested directly reusing position and direction tuple keys to avoid reconstructing them in the hot loop. No execution, benchmarks or solution edits.
+
+- Day 10 precomputation IndexError: user traceback and saved code show column bound uses current row width before indexing destination row. Explained changing len(arr[i]) to len(arr[i + d[0]]) after row bounds check. Error indicates destination row is shorter; precomputing all cells can expose uneven boundaries that reachable-only traversal never touched. Input not inspected; no solution edits/execution.
+
+- User confirms the movement-precomputation version works and requested another commit. Destination-row bounds are fixed; no assistant execution or solution edits. Input row widths were not independently checked.
 
 ## Next session
 

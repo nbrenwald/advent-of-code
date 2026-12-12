@@ -25,6 +25,14 @@ def bfs2(arr, robots, shelters):
     visited.add(tuple(robots))
 
     directions = [(1,0),(-1,0),(0,1),(0,-1)]
+    moves = {}
+    for i in range(0, len(arr)):
+        for j in range(0, len(arr[i])):
+            moves2 = {}
+            for d in directions:
+                moves2[d] = (i+d[0],j+d[1]) if (0<=i+d[0]<len(arr) and 0<=j+d[1]<len(arr[i + d[0]]) and arr[i+d[0]][j+d[1]] != '#') else (i,j)
+            moves[(i,j)] = moves2
+
 
     while queue:
         (positions, d) = queue.popleft()
@@ -34,8 +42,8 @@ def bfs2(arr, robots, shelters):
         if positions == shelters:
             return d
 
-        for dr, dc in directions:
-            next_position = [(i+dr,j+dc) if (0<=i+dr<len(arr) and 0<=j+dc<len(arr[i]) and arr[i+dr][j+dc] != '#') else (i,j) for (i,j) in positions ]
+        for direction in directions:
+            next_position = [moves[(i,j)][direction] for (i,j) in positions ]
             if next_position != positions and tuple(next_position) not in visited:
                 queue.append((next_position, d + 1))
                 visited.add(tuple(next_position))
