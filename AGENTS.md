@@ -131,9 +131,21 @@
 
 - User confirms the movement-precomputation version works and requested another commit. Destination-row bounds are fixed; no assistant execution or solution edits. Input row widths were not independently checked.
 
+### 2026-12-12 — Day 11 prepared
+
+- User requested day 11 preparation after committing day 10 performance changes. Created empty solvers, optional sample assertions, and ignored sample.txt/test.txt. No day 11 solution or input inspected; previously pasted statement remains set aside. Syntax help only by default.
+
+### 2026-12-14 — Day 11 complete with forum interval hint
+
+- User reports both stars. Built a Z3 model using experience from day 7; it worked on the sample but enumerating the personal input's 144549295777798 solutions was impractical.
+- A forum suggestion about intervals supplied the breakthrough. User implemented forward interval propagation with multiplicities and independently added aggregation after observing about 30 million intervals by instruction 70 of 180.
+- Requested read-only Python and approach review. Discussed duplicate function names, parsing once per instruction, tuple unpacking, and grouping ranges by endpoints rather than including multiplicity in dictionary keys. User implemented the endpoint-key change and reports runtime under one second; no assistant benchmark.
+- Both samples independently verified after the change: part 1 = 3545, part 2 = 40. No personal-input execution or assistant solution edits. Finite starting range remains an unproven bound; discussed infinite endpoints, but user chose to leave this as written. Respect completion and leave further cleanup unless requested.
+- User requested committing day 11 and notes. Day 9 remains deferred; no day 12 preparation or inspection requested.
+
 ## Next session
 
-- Day 10 is complete according to the user; a read-only review focused on major Python improvements was given. Await user-led changes or further requests. Day 9 remains deferred.
+- Day 10 is complete; movement precomputation committed and A* saved as a deferred user-led exercise. Day 9 remains deferred. Day 11 is complete with a forum interval hint and user-implemented aggregation; both samples pass. No next-day work requested. Syntax help only by default.
 
 - Days 1–8 are complete; day 7 part 2 was completed with assistance, day 8 independently. Day 6 was pushed as `1f4c573`.
 - Day 6 is complete according to the user. A brief read-only style review was requested and given; no execution or solution edits. The user has little time for fixes. The puzzle description and approach discussion are complete. No further cleanup or next-day inspection unless requested.
